@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Portfolio & Homepage</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind configuration for dark mode toggle
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 dark:bg-zinc-950 text-slate-800 dark:text-zinc-200 font-sans antialiased selection:bg-zinc-200 dark:selection:bg-zinc-800 transition-colors duration-300">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-50/80 dark:bg-zinc-950/80 border-b border-slate-200/60 dark:border-zinc-800/60 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-bold text-lg tracking-tight text-slate-900 dark:text-white hover:opacity-80 transition-opacity">
+                dev<span class="text-zinc-400">.io</span>
+            </a>
+            
+            <nav class="flex items-center space-x-6 text-sm font-medium">
+                <a href="#about" class="text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Tentang</a>
+                <a href="#projects" class="text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Proyek</a>
+                <a href="#contact" class="text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Kontak</a>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" type="button" class="p-2 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-200/50 dark:hover:bg-zinc-800/50 transition-colors focus:outline-none" aria-label="Toggle theme">
+                    <!-- Sun Icon (for Dark Mode) -->
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+                    </svg>
+                    <!-- Moon Icon (for Light Mode) -->
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-6 space-y-24 py-16 sm:py-24">
+
+        <!-- Hero Section -->
+        <section class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-slate-200/60 dark:bg-zinc-800/60 text-slate-700 dark:text-zinc-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Tersedia untuk proyek baru
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Membangun pengalaman web yang bersih & fungsional.
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-600 dark:text-zinc-400 max-w-2xl font-light leading-relaxed">
+                Halo, saya Alex 👋 — seorang Frontend Developer & UI Designer yang berfokus menciptakan antarmuka digital yang intuitif, cepat, dan minimalis.
+            </p>
+            <div class="flex items-center gap-4 pt-2">
+                <a href="#contact" class="px-5 py-2.5 rounded-lg text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-zinc-900 transition-all shadow-sm">
+                    Hubungi Saya
+                </a>
+                <a href="#projects" class="px-5 py-2.5 rounded-lg text-sm font-medium border border-slate-300 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-900 text-slate-700 dark:text-zinc-300 transition-all">
+                    Lihat Karya
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="pt-6 border-t border-slate-200 dark:border-zinc-900 space-y-6">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500">Tentang Saya</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="md:col-span-2 space-y-4 text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    <p>
+                        Saya memiliki pengalaman lebih dari 4 tahun dalam merancang dan mengembangkan aplikasi web. Filosofi desain saya sederhana: **utamakan fungsi, kejelasan, dan efisiensi**.
+                    </p>
+                    <p>
+                        Setiap baris kode dan piksel disusun dengan cermat untuk memastikan pengalaman pengguna yang lancar tanpa gangguan elemen dekoratif yang tidak perlu.
+                    </p>
+                </div>
+                <!-- Tech Stack Minimal Badges -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-medium text-slate-900 dark:text-white">Teknologi Utama</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">React / Next.js</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Tailwind CSS</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">TypeScript</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Node.js</span>
+                        <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="pt-6 border-t border-slate-200 dark:border-zinc-900 space-y-8">
+            <div class="flex justify-between items-baseline">
+                <h2 class="text-xs uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500">Proyek Pilihan</h2>
+                <a href="#" class="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-zinc-500 dark:hover:text-white transition-colors">Lihat Semua →</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Project Card 1 -->
+                <a href="#" class="group block p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200/80 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 transition-all duration-300 hover:shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-mono text-slate-400 dark:text-zinc-500">2026</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:text-zinc-500 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-zinc-200 transition-colors mb-2">
+                        Minimalist Dashboard
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                        Aplikasi dashboard analitik ringan dengan fokus pada performa data tinggi dan tampilan gelap.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-400 dark:text-zinc-500">
+                        <span>React</span> • <span>Tailwind</span>
+                    </div>
+                </a>
+
+                <!-- Project Card 2 -->
+                <a href="#" class="group block p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200/80 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 transition-all duration-300 hover:shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-mono text-slate-400 dark:text-zinc-500">2025</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:text-zinc-500 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-zinc-200 transition-colors mb-2">
+                        Aura Notes App
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                        Aplikasi catatan berbasis Markdown offline-first dengan sinkronisasi terenkripsi cepat.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-400 dark:text-zinc-500">
+                        <span>TypeScript</span> • <span>Next.js</span>
+                    </div>
+                </a>
+
+                <!-- Project Card 3 -->
+                <a href="#" class="group block p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200/80 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 transition-all duration-300 hover:shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-mono text-slate-400 dark:text-zinc-500">2025</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:text-zinc-500 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-zinc-200 transition-colors mb-2">
+                        Clean UI Kit
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                        Kumpulan komponen UI headless dan terakses penuh yang dibangun di atas Tailwind CSS.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-400 dark:text-zinc-500">
+                        <span>Design System</span> • <span>CSS</span>
+                    </div>
+                </a>
+
+                <!-- Project Card 4 -->
+                <a href="#" class="group block p-6 rounded-2xl bg-white dark:bg-zinc-900/50 border border-slate-200/80 dark:border-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 transition-all duration-300 hover:shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-mono text-slate-400 dark:text-zinc-500">2024</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:text-zinc-500 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-slate-700 dark:group-hover:text-zinc-200 transition-colors mb-2">
+                        Zenith Portfolio Template
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+                        Template HTML statis gratis dan open-source untuk developer & kreator konten.
+                    </p>
+                    <div class="flex gap-2 text-xs font-mono text-slate-400 dark:text-zinc-500">
+                        <span>HTML</span> • <span>Tailwind</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="pt-6 border-t border-slate-200 dark:border-zinc-900 space-y-6">
+            <h2 class="text-xs uppercase tracking-widest font-semibold text-slate-400 dark:text-zinc-500">Kontak</h2>
+            <div class="space-y-4">
+                <h3 class="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+                    Mari bekerja sama.
+                </h3>
+                <p class="text-slate-600 dark:text-zinc-400 max-w-lg leading-relaxed">
+                    Punya ide proyek atau sekadar ingin menyapa? Kirim pesan melalui email dan saya akan segera membalasnya.
+                </p>
+                <div class="pt-2">
+                    <a href="mailto:hello@example.com" class="inline-flex items-center gap-2 text-slate-900 dark:text-white font-medium hover:underline text-lg">
+                        hello@example.com
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto px-6 py-8 border-t border-slate-200/60 dark:border-zinc-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 dark:text-zinc-500">
+        <p>© 2026 Alex. Hak Cipta Dilindungi.</p>
+        <div class="flex space-x-6">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">GitHub</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">Twitter / X</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">LinkedIn</a>
+        </div>
+    </footer>
+
+    <!-- Dark Mode Toggle Script -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // Check theme on page load
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        // Toggle click handler
+        themeToggleBtn.addEventListener('click', function() {
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
